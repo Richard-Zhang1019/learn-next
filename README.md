@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## 结构
+### app 目录下的特殊文件
+- page.tsx APP Router 路由入口文件
+- layout.tsx 布局文件
+- template.tsx 模版文件
+- loading.tsx 加载文件 Suspense
+- error.tsx 处理报错的文件 Error Boundary
 
-## Getting Started
+### Template 和 Layout 区别
+- Template 会包裹在 Children 外面传递进 Layout 内，包裹层级为 Layout => Template => Children
+- 切换路由时，Layout 内的状态会持久化，Template 内的状态会丢失，包括 useEffect 也会重新挂载执行
 
-First, run the development server:
+## 路由
+### Link 组件
+- href 跳转的路由
+- prefetch 默认为 true 预加载
+- scroll 默认为 true 跳转路由是否滚动页面
+- replace 默认为 true 替换页面
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 方法
+- useRouter hooks => 使用从 `next/navigation` 导出的
+- redirect => 临时重定向 307
+- permanentRedirect => 永久重定向 308
